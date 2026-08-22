@@ -58,6 +58,9 @@ public associated constant and basic construction of the type. This keeps
 
 ```rust
 use did_resolver_cheqd::DIDCheqd;
+use did_resolver_cheqd::resolution::resolver::{
+    DidCheqdResolverConfiguration, NetworkConfiguration,
+};
 use ssi_dids_core::DIDMethod;
 // Confirm the API constant and that we can construct the value
 assert_eq!(DIDCheqd::DID_METHOD_NAME, "cheqd");
