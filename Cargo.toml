@@ -7,7 +7,7 @@ license = "Apache-2.0"
 keywords = ["ssi", "did", "cheqd"]
 categories = ["web-programming::http-client"]
 description = "DID Resolver Rust implementation for did:cheqd method, using the ssi crate and Cheqd GRPC APIs"
-rust-version = "1.87"
+rust-version = "1.88"
 
 [features]
 # tonic 0.14 no longer hard-wires a rustls `CryptoProvider`: the backend is a
