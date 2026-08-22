@@ -168,10 +168,10 @@ impl DidCheqdResolver {
         let network = parsed_did.namespace.as_str();
         let mut client = self.client_for_network(network).await?;
 
-        if parsed_did.version.is_some() {
+        if let Some(version) = parsed_did.version {
             let request = tonic::Request::new(QueryDidDocVersionRequest {
                 id: parsed_did.did.to_string(),
-                version: parsed_did.version.unwrap(),
+                version,
             });
             let response = client
                 .did
