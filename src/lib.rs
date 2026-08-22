@@ -44,6 +44,24 @@
 //!
 //! - Implements a `DIDMethodResolver` for the `did:cheqd` DID method.
 //! - Exposes `resolution`, `proto` and `error` modules for integration.
+//!
+//! # Cargo features
+//!
+//! `tonic` 0.14 no longer hard-wires a rustls `CryptoProvider`, so the TLS
+//! backend used for the gRPC connection is selectable:
+//!
+//! - `tls-ring` *(default)* -- use the `ring` provider.
+//! - `tls-aws-lc` -- use the `aws-lc-rs` provider instead.
+//!
+//! Pick `tls-aws-lc` when the consuming process already selects `aws-lc-rs`
+//! elsewhere (through `reqwest`, `kube`, `jsonwebtoken`, ...). Linking both
+//! providers into one binary leaves rustls unable to choose between them, and
+//! it panics with "no process-level CryptoProvider available" on the first TLS
+//! call unless the binary installs a provider itself.
+//!
+//! ```toml
+//! did-resolver-cheqd = { version = "*", default-features = false, features = ["tls-aws-lc"] }
+//! ```
 
 use crate::resolution::parser::DidCheqdParser;
 use crate::resolution::resolver::{DidCheqdResolver, DidCheqdResolverConfiguration};
